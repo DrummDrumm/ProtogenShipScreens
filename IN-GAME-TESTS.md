@@ -1,6 +1,12 @@
 # In-game tests
 
-None of these have been run yet. Nothing here has been seen in game: the plugin has only been compiled.
+Run on 2026-11-29 on Pulsar Interim (Legacy is only compile-checked). The game logs show:
+
+- Ship Screens alone: it started in the world, Damage Control handed it the ship pictures, and it logged no errors.
+- With Virtual Displays on too: it logged "Virtual Displays is loaded" and did nothing else, while Virtual Displays
+  started its screens and got Damage Control's pictures.
+
+The logs don't show how the screens looked, so the steps below aren't ticked off one by one.
 
 Start with Virtual Displays **off** in Pulsar (tests 1-5), then turn it on (test 6).
 
