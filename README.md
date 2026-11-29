@@ -33,7 +33,8 @@ WeaponCore guns. Elsewhere the main drives are the forward thrusters, the propel
 weapon screens read the vanilla guns.
 
 **Ship pictures:** the hull console, power distribution, fire control and feed screens draw the picture of your ship from
-Protogen Systems Damage Control. Without it they say there is no ship picture; the rest of each screen works.
+Protogen Systems Damage Control, which isn't published yet. Without it they say there is no ship picture; the rest of
+each screen works.
 
 ## What others see
 
@@ -42,7 +43,9 @@ players, and players without the plugin, see them blank. Choosing a script on a 
 script choice does.
 
 The weapon, sensor and comms screens show what your game already knows about your ship's surroundings, including the
-names, ranges and bearings of targets your guns track or lock and the signals your antennas hear.
+names, ranges and bearings of targets your guns track or lock and the signals your antennas hear. The comms screen also
+shows your recent chat messages, including faction and private ones. A screen shows the readings of the whole ship it
+is on to anyone who has the plugin and can use that LCD.
 
 ## With Virtual Displays
 
@@ -52,7 +55,7 @@ so. You can turn it off.
 
 ## Install
 
-Ship Screens isn't on PluginHub, so build it yourself (you need the .NET 10 SDK and the game installed): download or
+Ship Screens isn't on PluginHub yet, so build it yourself (you need the .NET 10 SDK and the game installed): download or
 clone this repository and run `Deploy-LocalDev.ps1` with the game closed, then enable **Protogen Systems - Ship Screens** under Pulsar's local plugins
 and restart the game. Add `-Edition Legacy` if you start the game with `Legacy.exe`.
 

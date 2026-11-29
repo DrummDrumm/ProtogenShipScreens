@@ -144,21 +144,6 @@ internal static partial class Cockpit
         }
     }
 
-    /// <summary>A key pressed with the mouse: what the game's own key does from this seat (Z, L, P, O).</summary>
-    public static void Press(MyCockpit seat, int fn)
-    {
-        if (seat?.CubeGrid == null) return;
-        switch ((Fn)fn)
-        {
-            case Fn.Damp: seat.SwitchDamping(); break;
-            case Fn.Lights: seat.SwitchLights(); break;
-            case Fn.Gear: case Fn.Connectors: seat.SwitchParkedStatus(); break;
-            case Fn.Antennas: seat.SwitchBroadcasting(); break;
-            default: return;
-        }
-        if (ships.TryGetValue(seat.CubeGrid.EntityId, out var d)) d.ReadAt = -100; // show the new state at once
-    }
-
     private static void Add(Data d, Fn f, bool on, bool damaged)
     {
         var l = d.Fns[(int)f];

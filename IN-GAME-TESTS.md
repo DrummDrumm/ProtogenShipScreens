@@ -6,6 +6,10 @@ Run on 2026-11-29 on Pulsar Interim (Legacy is only compile-checked). The game l
 - With Virtual Displays on too: it logged "Virtual Displays is loaded" and did nothing else, while Virtual Displays
   started its screens and got Damage Control's pictures.
 
+Two later runs on 2026-11-29, after unused code was removed from two screen files: with Virtual Displays on, Ship
+Screens stood aside again; with it off, Ship Screens ran alone, Damage Control handed it the ship pictures, and the
+log has no errors from it.
+
 The logs don't show how the screens looked, so the steps below aren't ticked off one by one.
 
 Start with Virtual Displays **off** in Pulsar (tests 1-5), then turn it on (test 6).

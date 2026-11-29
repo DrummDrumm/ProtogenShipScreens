@@ -51,15 +51,21 @@ foreach ($name in $files) {
         $text = $text.Replace($line, "if (Plugin.VirtualDisplaysLoaded) return;$nl        $line")
     }
     if ($name -eq 'ShipApps') {
-        # a drawing helper that sits among the reading code
-        $card = $text.IndexOf('private static void JumpBar(', [StringComparison]::Ordinal)
-        if ($card -lt 0) { throw "$name`: JumpBar not found; Virtual Displays changed, update this script" }
-        $from = $text.LastIndexOf('/// <summary>', $card, [StringComparison]::Ordinal)
-        $from = $text.LastIndexOf("`n", $from) + 1
-        $to = $text.IndexOf("$nl    }$nl", $card, [StringComparison]::Ordinal) + "$nl    }$nl".Length
-        $text = $text.Remove($from, $to - $from)
-        $keep = "    private static readonly Color Warn = new Color(255, 90, 60);$nl    internal static Color WarnColour => Warn;$nl"
-        $text = Remove-Part $text $name '// ------------------------------------------------------------------ drawing' '' $keep
+        # the rest of this file is the virtual screens' own: only the screen keys and GasOf are used by the LCD screens
+        $keys = [regex]::Match($text, '(?m)^    public const string Status = [^\r\n]*;')
+        $gas = [regex]::Match($text, '(?ms)^    /// <summary>The gas a tank holds.*?^    \}')
+        if (!$keys.Success -or !$gas.Success) { throw "$name`: screen keys or GasOf not found; Virtual Displays changed, update this script" }
+        $text = @(
+            'using System;', 'using Sandbox.Definitions;', 'using Sandbox.Game.Entities;', 'using Sandbox.Game.Entities.Cube;', '',
+            'namespace ProtogenVirtualDisplays;', '',
+            '/// <summary>The screens'' names inside the code, and what a tank holds.</summary>',
+            'internal static class ShipApps', '{', $keys.Value, '', $gas.Value, '}', '') -join $nl
+    }
+    if ($name -eq 'CockpitRead') {
+        # the cockpit keys can be clicked on virtual screens only: leave out the code that switches anything
+        $press = [regex]::Match($text, '(?ms)^    /// <summary>A key pressed with the mouse.*?^    \}\r?\n\r?\n')
+        if (!$press.Success) { throw "$name`: Press not found; Virtual Displays changed, update this script" }
+        $text = $text.Remove($press.Index, $press.Length)
     }
     # the namespace only: the LCD script ids ("ProtogenVirtualDisplays.*") stay, so a screen keeps its app under either plugin
     $text = $text -replace '(?m)^namespace ProtogenVirtualDisplays;', 'namespace ProtogenShipScreens;'
