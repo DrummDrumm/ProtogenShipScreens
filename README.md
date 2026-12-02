@@ -42,7 +42,9 @@ each screen works.
 
 Client-side only: the server needs nothing. The screens are drawn on your PC, for players who can use that screen; other
 players, and players without the plugin, see them blank. Choosing a script on a real LCD reaches the server, as any LCD
-script choice does.
+script choice does. A player without the plugin who can use the screen (a faction mate, say) also switches it back to
+no script for everyone when they come near it: the game does that with any script it doesn't know. Pick the script
+again afterwards, or keep these scripts to screens only you can use.
 
 The weapon, sensor and comms screens show what your game already knows about your ship's surroundings, including the
 names, ranges and bearings of targets your guns track or lock and the signals your antennas hear. The comms screen also
