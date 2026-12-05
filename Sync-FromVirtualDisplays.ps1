@@ -51,15 +51,16 @@ foreach ($name in $files) {
         $text = $text.Replace($line, "if (Plugin.VirtualDisplaysLoaded) return;$nl        $line")
     }
     if ($name -eq 'ShipApps') {
-        # the rest of this file is the virtual screens' own: only the screen keys and GasOf are used by the LCD screens
+        # the rest of this file is the virtual screens' own: only the screen keys, IsAirlock and GasOf are used by the LCD screens
         $keys = [regex]::Match($text, '(?m)^    public const string Status = [^\r\n]*;')
+        $air = [regex]::Match($text, '(?ms)^    /// <summary>\r?\n    /// An airlock:.*?>= 0;')
         $gas = [regex]::Match($text, '(?ms)^    /// <summary>The gas a tank holds.*?^    \}')
-        if (!$keys.Success -or !$gas.Success) { throw "$name`: screen keys or GasOf not found; Virtual Displays changed, update this script" }
+        if (!$keys.Success -or !$air.Success -or !$gas.Success) { throw "$name`: screen keys, IsAirlock or GasOf not found; Virtual Displays changed, update this script" }
         $text = @(
             'using System;', 'using Sandbox.Definitions;', 'using Sandbox.Game.Entities;', 'using Sandbox.Game.Entities.Cube;', '',
             'namespace ProtogenVirtualDisplays;', '',
             '/// <summary>The screens'' names inside the code, and what a tank holds.</summary>',
-            'internal static class ShipApps', '{', $keys.Value, '', $gas.Value, '}', '') -join $nl
+            'internal static class ShipApps', '{', $keys.Value, '', $air.Value, '', $gas.Value, '}', '') -join $nl
     }
     if ($name -eq 'CockpitRead') {
         # the cockpit keys can be clicked on virtual screens only: leave out the code that switches anything
