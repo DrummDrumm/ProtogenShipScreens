@@ -740,6 +740,7 @@ internal static class LcdSharpen
 
     private static void Prefix(MyTextPanelComponent __instance, string id)
     {
+        if (Plugin.VirtualDisplaysLoaded) return;
         try
         {
             var size = own.GetValue(__instance, c => new Own { Size = Size(c) }).Size;

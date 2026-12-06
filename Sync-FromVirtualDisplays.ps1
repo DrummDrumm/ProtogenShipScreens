@@ -62,6 +62,14 @@ foreach ($name in $files) {
             '/// <summary>The screens'' names inside the code, and what a tank holds.</summary>',
             'internal static class ShipApps', '{', $keys.Value, '', $air.Value, '', $gas.Value, '}', '') -join $nl
     }
+    if ($name -eq 'ReactorApp') {
+        # Virtual Displays sharpens the screens itself: a second prefix would keep the bigger texture after it puts it back
+        $sharpen = 'private static void Prefix(MyTextPanelComponent __instance, string id)'
+        $at = $text.IndexOf($sharpen)
+        if ($at -lt 0) { throw "$name`: the LCD sharpen prefix not found; Virtual Displays changed, update this script" }
+        $open = $text.IndexOf('{', $at)
+        $text = $text.Insert($open + 1, "$nl        if (Plugin.VirtualDisplaysLoaded) return;")
+    }
     if ($name -eq 'CockpitRead') {
         # the cockpit keys can be clicked on virtual screens only: leave out the code that switches anything
         $press = [regex]::Match($text, '(?ms)^    /// <summary>A key pressed with the mouse.*?^    \}\r?\n\r?\n')

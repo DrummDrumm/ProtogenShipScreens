@@ -35,7 +35,7 @@ WeaponCore guns. Elsewhere the main drives are the forward thrusters, the propel
 weapon screens read the vanilla guns.
 
 **Ship pictures:** the hull console, power distribution, fire control and feed screens draw the picture of your ship from
-Protogen Systems Damage Control, which isn't published yet. Without it they say there is no ship picture; the rest of
+Protogen Systems Damage Control (on PluginHub). Without it they say there is no ship picture; the rest of
 each screen works.
 
 ## What others see
