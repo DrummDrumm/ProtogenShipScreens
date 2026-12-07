@@ -22,6 +22,8 @@ internal static class VdApi
 
     private static Dictionary<string, Delegate> table;
     private static bool loaded;
+    // MyAPIGateway.Utilities is cleared when a world closes: unregister on the one we registered on, never skip it
+    private static IMyUtilities utilities;
 
     /// <summary>Starts listening, and says so to whoever is there already (once per world).</summary>
     public static void Load()
@@ -29,7 +31,8 @@ internal static class VdApi
         if (loaded) return;
         try
         {
-            MyAPIGateway.Utilities.RegisterMessageHandler(Channel, OnMessage);
+            utilities = MyAPIGateway.Utilities;
+            utilities.RegisterMessageHandler(Channel, OnMessage);
             loaded = true;
             Announce();
         }
@@ -38,8 +41,8 @@ internal static class VdApi
 
     public static void Unload()
     {
-        if (loaded) try { MyAPIGateway.Utilities?.UnregisterMessageHandler(Channel, OnMessage); } catch { }
-        loaded = false;
+        if (loaded) try { utilities?.UnregisterMessageHandler(Channel, OnMessage); } catch { }
+        loaded = false; utilities = null;
         ShipPictures = null; ShipPicturesName = null;
     }
 
@@ -50,7 +53,7 @@ internal static class VdApi
             ["Version"] = new Func<int>(() => Version),
             ["SetShipPictures"] = new Action<string, Func<IMyCubeGrid, float, List<Vector3I>, Dictionary<string, object>>>(SetShipPictures),
         };
-        try { MyAPIGateway.Utilities.SendModMessage(Channel, table); } catch (Exception e) { Plugin.Log.Throttled("ship picture link announce failed: " + e.Message); }
+        try { (utilities ?? MyAPIGateway.Utilities).SendModMessage(Channel, table); } catch (Exception e) { Plugin.Log.Throttled("ship picture link announce failed: " + e.Message); }
     }
 
     private static void OnMessage(object m)
