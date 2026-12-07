@@ -63,12 +63,21 @@ foreach ($name in $files) {
             'internal static class ShipApps', '{', $keys.Value, '', $air.Value, '', $gas.Value, '}', '') -join $nl
     }
     if ($name -eq 'ReactorApp') {
-        # Virtual Displays sharpens the screens itself: a second prefix would keep the bigger texture after it puts it back
-        $sharpen = 'private static void Prefix(MyTextPanelComponent __instance, string id)'
-        $at = $text.IndexOf($sharpen)
-        if ($at -lt 0) { throw "$name`: the LCD sharpen prefix not found; Virtual Displays changed, update this script" }
-        $open = $text.IndexOf('{', $at)
-        $text = $text.Insert($open + 1, "$nl        if (Plugin.VirtualDisplaysLoaded) return;")
+        # Virtual Displays patches the LCDs itself (sharpening, keeping them in range): every prefix here stands aside for
+        # it, or two copies would run and could disagree
+        $found = [regex]::Matches($text, 'private static void Prefix\([^)]*\)\s*\{')
+        if ($found.Count -lt 2) { throw "$name`: the LCD prefixes not found; Virtual Displays changed, update this script" }
+        for ($i = $found.Count - 1; $i -ge 0; $i--) {
+            $text = $text.Insert($found[$i].Index + $found[$i].Length, "$nl        if (Plugin.VirtualDisplaysLoaded) return;")
+        }
+    }
+    if ($name -eq 'CommsConsole') {
+        # the filtered-chat log is turned on by a Virtual Displays setting only: leave it and its event listener out
+        $call = [regex]::Match($text, '(?m)^[ \t]*// plus what a chat filter kept out[^\r\n]*\r?\n[ \t]*ChatLog\.AddMissing\(history\);\r?\n')
+        $log = [regex]::Match($text, '(?ms)\r?\n/// <summary>\r?\n/// The Comms app''s own record of incoming chat\..*\z')
+        if (!$call.Success -or !$log.Success) { throw "$name`: ChatLog not found; Virtual Displays changed, update this script" }
+        $text = $text.Remove($log.Index, $log.Length) + $nl
+        $text = $text.Remove($call.Index, $call.Length)
     }
     if ($name -eq 'CockpitRead') {
         # the cockpit keys can be clicked on virtual screens only: leave out the code that switches anything

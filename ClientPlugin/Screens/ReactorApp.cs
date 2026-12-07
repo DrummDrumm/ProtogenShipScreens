@@ -782,6 +782,7 @@ internal static class LcdInRange
     private static void Prefix(Sandbox.Game.SessionComponents.MySessionComponentPanels __instance,
                                Sandbox.Game.Entities.Blocks.IMyTextPanelProvider panelProvider, ref float maxDistanceSquared)
     {
+        if (Plugin.VirtualDisplaysLoaded) return;
         try
         {
             if (!(Sandbox.Game.World.MySession.Static?.ControlledEntity?.Entity is Sandbox.Game.Entities.MyCubeBlock seat)) return;

@@ -75,5 +75,10 @@ public class ShipScreensSession : VRage.Game.Components.MySessionComponentBase
         if (!Plugin.VirtualDisplaysLoaded) VdApi.Load();
     }
 
-    protected override void UnloadData() => VdApi.Unload();
+    protected override void UnloadData()
+    {
+        VdApi.Unload();
+        ScreenCaches.Clear();
+        TrueVelocity.Unload();
+    }
 }
