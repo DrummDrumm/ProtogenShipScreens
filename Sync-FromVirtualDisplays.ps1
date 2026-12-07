@@ -14,7 +14,7 @@ $files = @(
     'ReactorApp', 'ReactorHolo', 'ShipApps', 'ShipConsole', 'DriveStatus', 'WeaponStatus', 'OrangeKit', 'GunWire', 'MwmMesh',
     'CommsConsole', 'Avionics', 'AvionicsRead', 'Cockpit', 'CockpitRead', 'ServicesConsole', 'ServicesParts', 'ServicesRead',
     'FeedControl', 'FeedControlRead', 'FireControl', 'FireControlRead', 'MasterControl', 'MasterControlRead', 'MasterReactor',
-    'PowerGrid', 'PowerGridRead', 'HullConsole', 'HullConsoleRead', 'ShipPicRead', 'Panels', 'ReactionMonitor')
+    'PowerGrid', 'PowerGridRead', 'HullConsole', 'HullConsoleRead', 'ShipPicRead', 'Panels', 'ReactionMonitor', 'ShipBlocks')
 $target = Join-Path $PSScriptRoot 'ClientPlugin\Screens'
 New-Item -ItemType Directory -Path $target -Force | Out-Null
 Get-ChildItem -LiteralPath $target -Filter *.cs | Remove-Item -Confirm:$false
