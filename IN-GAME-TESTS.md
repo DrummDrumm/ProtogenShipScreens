@@ -10,6 +10,11 @@ Two later runs on 2026-11-29, after unused code was removed from two screen file
 Screens stood aside again; with it off, Ship Screens ran alone, Damage Control handed it the ship pictures, and the
 log has no errors from it.
 
+On 2026-12-06, at `51c0b36` (hub review fixes: caches emptied on unload), with Virtual Displays off: a world loaded,
+left and loaded again, and the screens still drew after the reload (checked by eye). Damage Control handed over the
+pictures both times. On the reload the ship-picture announce logged a NullReferenceException from a listener on the
+channel; Virtual Displays logs the same on a reload, and Damage Control still connected straight after.
+
 The logs don't show how the screens looked, so the steps below aren't ticked off one by one.
 
 Start with Virtual Displays **off** in Pulsar (tests 1-5), then turn it on (test 6).
