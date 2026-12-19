@@ -61,6 +61,9 @@ public class Plugin : IPlugin
         catch (Exception e) { Log.Throttled("update failed: " + e.Message); }
     }
 
+    /// <summary>Pulsar's Config button for the plugin.</summary>
+    public void OpenConfigDialog() => SettingsScreen.Open();
+
     public void Dispose()
     {
         VdApi.Unload();

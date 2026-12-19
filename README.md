@@ -32,6 +32,8 @@ The screen shows the ship it is on (and anything joined to it by rotors and pist
 **Panel scripts:** most of the dense consoles also come split into single panels (*<console>: <panel>* in the list), each
 filling a screen. Put several on neighbouring LCDs to rebuild a console at a size you can read.
 
+Pulsar's **Config** button for the plugin opens its help, with a button for the Discord. There are no settings.
+
 The screens only show things: nothing on them can be clicked, and nothing is switched, aimed or sent.
 
 The screens are drawn after SDX2's ships but work on any server. On SDX2 they read the fusion drives, water tanks and
