@@ -7,7 +7,9 @@ A Space Engineers client plugin (Pulsar) that adds ship consoles to every LCD's 
 
 Ship Screens is for players who want the screens on their LCDs without the virtual cockpit screens and camera feeds.
 
-Found a bug? Report it at https://github.com/DrummDrumm/ProtogenShipScreens/issues.
+**Bugs, questions and feature requests:** join the [Protogen Systems Discord](https://discord.gg/7385kKGj8T), or open an
+[issue on GitHub](https://github.com/DrummDrumm/ProtogenShipScreens/issues). For a bug, say what you were doing and what happened, and
+add a screenshot or your game log if you can (check the log for personal details before posting it).
 
 ![Ship Screens scripts on the LCDs of a cockpit](docs/cockpit-lcds.jpg)
 
