@@ -16,10 +16,10 @@ namespace ProtogenShipScreens;
 internal static class ShipBlocks
 {
     private const double MaxAge = 4;
-    private static readonly Dictionary<long, Entry> ships = new Dictionary<long, Entry>();
+    internal static readonly Dictionary<long, Entry> ships = new Dictionary<long, Entry>();
     private static readonly Stopwatch clock = Stopwatch.StartNew();
 
-    private sealed class Entry
+    internal sealed class Entry
     {
         public double At = -100;
         public readonly List<MyCubeBlock> Blocks = new List<MyCubeBlock>();

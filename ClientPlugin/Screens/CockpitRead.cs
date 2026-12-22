@@ -19,7 +19,7 @@ namespace ProtogenShipScreens;
 /// </summary>
 internal static partial class Cockpit
 {
-    private static readonly Dictionary<long, Data> ships = new Dictionary<long, Data>();
+    internal static readonly Dictionary<long, Data> ships = new Dictionary<long, Data>();
 
     public static Data Read(MyCubeGrid grid, MyCubeBlock screen)
     {
