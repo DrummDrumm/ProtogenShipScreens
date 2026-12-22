@@ -78,6 +78,10 @@ foreach ($name in $files) {
         if (!$call.Success -or !$log.Success) { throw "$name`: ChatLog not found; Virtual Displays changed, update this script" }
         $text = $text.Remove($log.Index, $log.Length) + $nl
         $text = $text.Remove($call.Index, $call.Length)
+        # Docking Control's radio calls come through Virtual Displays' link to Docking Solutions, which isn't here
+        $dock = [regex]::Match($text, '(?ms)^[ \t]*// Docking Control''s radio calls \(Docking Solutions\)[^\r\n]*\r?\n(?:[ \t]*//[^\r\n]*\r?\n)*([ \t]*)foreach \(var c in DockingLink\.ControlCalls\(\)\)\r?\n\1\{.*?^\1\}\r?\n')
+        if (!$dock.Success) { throw "$name`: Docking Control's calls not found; Virtual Displays changed, update this script" }
+        $text = $text.Remove($dock.Index, $dock.Length)
     }
     if ($name -eq 'CockpitRead') {
         # the cockpit keys can be clicked on virtual screens only: leave out the code that switches anything
