@@ -65,9 +65,8 @@ so. You can turn it off.
 
 ## Install
 
-Ship Screens isn't on PluginHub yet, so build it yourself (you need the .NET 10 SDK and the game installed): download or
-clone this repository and run `Deploy-LocalDev.ps1` with the game closed, then enable **Protogen Systems - Ship Screens** under Pulsar's local plugins
-and restart the game. Add `-Edition Legacy` if you start the game with `Legacy.exe`.
+Pulsar → Plugins → **Protogen Systems - Ship Screens** → enable, restart the game. For a local build, run
+`Deploy-LocalDev.ps1` (with the game closed), then enable it under Pulsar's local plugins.
 
 ## Building
 
