@@ -68,7 +68,7 @@ internal static class GunWire
     private static readonly Dictionary<MwmMesh, (Vector3 Lo, Vector3 Hi)> bounds = new Dictionary<MwmMesh, (Vector3, Vector3)>();
     private static readonly Dictionary<string, Model> models = new Dictionary<string, Model>();
     private static readonly Dictionary<string, MwmMesh> meshes = new Dictionary<string, MwmMesh>(StringComparer.OrdinalIgnoreCase);
-    // game thread only
+    // where each mod's model is; game thread only
     private static readonly Dictionary<(string Mod, string Model), string> paths = new Dictionary<(string, string), string>();
     private static readonly HashSet<string> loading = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -103,7 +103,7 @@ internal static class GunWire
         if (string.IsNullOrEmpty(mod)) return Path.Combine(MyFileSystem.ContentPath, model);
         // looked up once: on Linux that can mean reading folders
         if (!paths.TryGetValue((mod, model), out var path))
-            paths[(mod, model)] = path = MwmMesh.Find(Path.Combine(mod, model)) ?? Path.Combine(MyFileSystem.ContentPath, model);
+            paths[(mod, model)] = path = Path.Combine(MwmMesh.Exists(Path.Combine(mod, model)) ? mod : MyFileSystem.ContentPath, model);
         return path;
     }
 
