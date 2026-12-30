@@ -68,6 +68,8 @@ internal static class GunWire
     private static readonly Dictionary<MwmMesh, (Vector3 Lo, Vector3 Hi)> bounds = new Dictionary<MwmMesh, (Vector3, Vector3)>();
     private static readonly Dictionary<string, Model> models = new Dictionary<string, Model>();
     private static readonly Dictionary<string, MwmMesh> meshes = new Dictionary<string, MwmMesh>(StringComparer.OrdinalIgnoreCase);
+    // game thread only
+    private static readonly Dictionary<(string Mod, string Model), string> paths = new Dictionary<(string, string), string>();
     private static readonly HashSet<string> loading = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The gun's parts as they are now. Call on the game's thread (it reads the entity's moving parts).</summary>
@@ -98,8 +100,11 @@ internal static class GunWire
         if (string.IsNullOrEmpty(model)) return null;
         if (Path.IsPathRooted(model)) return model;
         var mod = def?.Context?.ModPath;
-        if (!string.IsNullOrEmpty(mod) && File.Exists(Path.Combine(mod, model))) return Path.Combine(mod, model);
-        return Path.Combine(MyFileSystem.ContentPath, model);
+        if (string.IsNullOrEmpty(mod)) return Path.Combine(MyFileSystem.ContentPath, model);
+        // looked up once: on Linux that can mean reading folders
+        if (!paths.TryGetValue((mod, model), out var path))
+            paths[(mod, model)] = path = MwmMesh.Find(Path.Combine(mod, model)) ?? Path.Combine(MyFileSystem.ContentPath, model);
+        return path;
     }
 
     /// <summary>A model once it's read: null while it loads (it starts loading in the background) or if it can't be read.</summary>
@@ -405,6 +410,7 @@ internal static class GunWire
 
     public static void Clear()
     {
+        paths.Clear();
         lock (meshes) meshes.Clear();
         pieces.Clear();
         bounds.Clear();
